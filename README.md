@@ -156,6 +156,38 @@ cd examples/vue2-demo
 pnpm dev
 ```
 
+## 国际化与 ICU
+
+Vue 2 和 Vue 3 共用 `packages/lib/locale/index.js`。现有 `t`、`useT`、`getT` 用法不变，支持 ICU 复数消息，例如：
+
+```json
+{ "fileCount": "{num, plural, one {# file} other {# files}}" }
+```
+
+```js
+t('fileCount', { num: 2 })
+```
+
+Tolgee 项目、源文件和拉取目录配置在 `.tolgeerc.json` 中。将项目 API Key 配置为本地 `.env.local` 中的 `TOLGEE_API_KEY`，该文件不应提交。
+
+```bash
+# 拉取配置中的全部语言，写入 packages/lib/locale/lang
+pnpm run i18n:pull
+
+# 只拉取葡萄牙葡语；生成 pt-PT.json
+pnpm run i18n:pull:pt-PT
+
+# 拉取指定语言
+pnpm run i18n:pull --languages ar en
+
+# 推送当前配置中的中文、英文源文件
+pnpm run i18n:push
+
+# 比较本地与 Tolgee 词条
+pnpm run i18n:compare
+```
+
+运行时以 `pt-pt` 识别葡萄牙葡语，并加载 `pt-PT.json`。首次使用前先拉取该语言；原有 `pt.json` 继续对应 `pt`。
 ## 🏗️ 构建说明
 
 ### 构建组件库

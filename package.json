@@ -28,6 +28,9 @@
     "@opentiny/vue": ">=2.25.0 || >=3.25.0"
   },
   "dependencies": {
+    "intl-messageformat": "^10.7.3",
+    "intl": "^1.2.5",
+    "intl-pluralrules": "^2.0.1",
     "vue-demi": "^0.14.10",
     "js-cookie": "^3.0.5",
     "mediaelement": "^4.2.16",
@@ -48,6 +51,7 @@
     "i18n:logout": "tolgee logout",
     "i18n:push": "dotenv -e .env.local -- tolgee push",
     "i18n:pull": "dotenv -e .env.local -- tolgee pull",
+    "i18n:pull:pt-PT": "dotenv -e .env.local -- tolgee pull --languages pt-PT",
     "i18n:compare": "dotenv -e .env.local -- tolgee compare"
   }
 }
