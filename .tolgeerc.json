@@ -15,7 +15,7 @@
   },
   "pull": {
     "path": "packages/lib/locale/lang",
-    "languages": ["zh", "en", "tw", "th", "es", "ar", "id", "fr", "pt", "ru", "am", "it", "uz", "sw"],
+    "languages": ["zh", "en", "tw", "th", "es", "ar", "id", "fr", "pt-PT", "pt", "ru", "am", "it", "uz", "sw"],
     "fileStructureTemplate": "{languageTag}.{extension}",
     "emptyDir": false
   }

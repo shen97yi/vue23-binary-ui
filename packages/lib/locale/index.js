@@ -2,6 +2,29 @@
 import cookies from '../utils/cookie'
 import { DEFAULT_LANG } from '../config'
 import { getUrlParam,getURLHash} from '../utils/index.js'
+import IntlMessageFormat from 'intl-messageformat'
+import IntlPolyfill from 'intl'
+import 'intl/locale-data/jsonp/en'
+import 'intl/locale-data/jsonp/am'
+import 'intl/locale-data/jsonp/ar'
+import 'intl/locale-data/jsonp/es'
+import 'intl/locale-data/jsonp/fr'
+import 'intl/locale-data/jsonp/id'
+import 'intl/locale-data/jsonp/it'
+import 'intl/locale-data/jsonp/pt'
+import 'intl/locale-data/jsonp/pt-PT'
+import 'intl/locale-data/jsonp/ru'
+import 'intl/locale-data/jsonp/sw'
+import 'intl/locale-data/jsonp/th'
+import 'intl/locale-data/jsonp/uz'
+import 'intl/locale-data/jsonp/zh'
+import 'intl/locale-data/jsonp/zh-Hant'
+import 'intl-pluralrules/polyfill'
+
+// 兼容缺少 Intl 格式化能力的旧版 WebView。
+if (!window.Intl) window.Intl = IntlPolyfill
+if (!window.Intl.NumberFormat) window.Intl.NumberFormat = IntlPolyfill.NumberFormat
+if (!window.Intl.DateTimeFormat) window.Intl.DateTimeFormat = IntlPolyfill.DateTimeFormat
 
 console.log('window.location',window.location)
 console.log('getURLHash',getURLHash('lang'))
@@ -47,6 +70,7 @@ const langMap = {
   id: ['id'],
   zh: ['zh'],
   fr: ['fr'],
+  'pt-pt': ['pt-pt'],
   pt: ['pt'],
   ru: ['ru'],
   am: ['am'],
@@ -66,7 +90,8 @@ lang = langKey
 
 const vueI18nMap = {
   zh: 'zh-CN',
-  tw: 'zh_TW'
+  tw: 'zh_TW',
+  'pt-pt': 'pt-PT'
 }
 document.documentElement.setAttribute('lang', vueI18nMap[lang] || lang)
 if (lang === 'ar') {
@@ -82,6 +107,7 @@ import esLang from './lang/es.json'
 import arLang from './lang/ar.json'
 import idLang from './lang/id.json'
 import frLang from './lang/fr.json'
+import ptPtLang from './lang/pt-PT.json'
 import ptLang from './lang/pt.json'
 import ruLang from './lang/ru.json'
 import amLang from './lang/am.json'
@@ -99,6 +125,7 @@ const langFiles = {
   ar: arLang,
   id: idLang,
   fr: frLang,
+  'pt-pt': ptPtLang,
   pt: ptLang,
   ru: ruLang,
   am: amLang,
@@ -126,6 +153,12 @@ function getTranslationFromLocal(key, params = {}) {
         return key; // 如果键不存在，回退到返回key
       }
       value = value[k];
+    }
+
+    // ICU 复数、select 及格式化消息；普通占位符保持原有替换行为。
+    if (typeof value === 'string' && /\{[^{}]+,\s*(plural|selectordinal|select|number|date|time)\b/.test(value)) {
+      const locale = (vueI18nMap[lang] || lang).replace('_', '-');
+      return new IntlMessageFormat(value, locale, undefined, { ignoreTag: true }).format(params || {});
     }
 
     // 处理参数替换，例如 {n}, {name} 等
